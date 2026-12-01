@@ -9,7 +9,8 @@ STEP files in this folder. Fully parametric: `readable_enclosure.py`.
 
 | File | What it is |
 | --- | --- |
-| `out/front.stl`, `out/back.stl` | The two shell halves, ready to slice |
+| `out/print/*.stl` | Every printed part turned to its print orientation and standing on the bed: load these into the slicer (written by `print_files.py`) |
+| `out/front.stl`, `out/back.stl` | The two shell halves, in device position |
 | `out/cap_scan.stl` | Large Scan button cap (raised ring + centre dot) |
 | `out/cap_repeat.stl`, `cap_vol_up`, `cap_vol_down`, `cap_lang` | Side button caps |
 | `out/camera_bezel.stl` | Charcoal camera island over the lens and the illumination LED |
@@ -55,7 +56,10 @@ ring over the carrier; amplifier beside the speaker.
   holes, which bridge fine at 8 mm.
 - 0.2 mm layers, 4 walls (the 2.2 mm walls are then solid), 20 % infill.
 - Button caps: **TPU, Shore 85A–95A** (soft rubber feel; the flange also seals
-  out dust). Print slowly (~20 mm/s), top face down, 100 % infill.
+  out dust). Print slowly (~20 mm/s), 100 % infill, **flange down** (as in
+  `out/print/`). Not top face down: the dome, dot and bar would stand on a point.
+  Each cap stands on its small plunger (0.2 mm on the side caps, 0.6 mm on Scan)
+  with the flange just above the bed, so turn on supports, build plate only.
 - Camera island: black PETG, outer face down.
 - Camera window: laser-cut from 0.8 mm clear acrylic (use `camera_window.step`
   as the outline), glued into the island with a thin bead of clear UV glue.
@@ -109,8 +113,9 @@ The standard version stays Wi-Fi only. Before modelling it, pick the modem board
 
 ## Check before printing the final version
 
-- **Cell size.** The model uses a 50 × 50 × 9 mm cell (~3000 mAh class). If
-  yours differs, change `BATT` and rerun: the check will say if it no longer fits.
+- **Cell size.** The model uses the Akyga LP783442 (44.5 × 35 × 8.3 mm); the bay
+  takes up to 50 × 50 × 9 mm. For another cell, change `BATT` and rerun: the check
+  will say if it no longer fits. The battery-free demo build leaves the bay empty.
 - **Speaker depth.** Modelled at 40 mm × 6 mm. A deeper speaker hits the
   carrier's GPIO header: change `SPK` and rerun.
 - **CM5-NANO-B mounting holes.** The model assumes the carrier's holes line up
