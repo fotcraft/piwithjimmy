@@ -75,10 +75,6 @@ class AudioOutput:
         self._apply_volume()
 
     # ----------------------------------------------------------- public api
-    @property
-    def volume(self) -> int:
-        return self._volume
-
     def adjust_volume(self, delta: int) -> int:
         self._volume = max(10, min(100, self._volume + delta))
         self._apply_volume()

@@ -14,7 +14,6 @@ logger = logging.getLogger(__name__)
 
 REG_VCELL = 0x02    # 78.125 uV per LSB
 REG_SOC = 0x04      # high byte = %, low byte = 1/256 %
-REG_VERSION = 0x08
 REG_CRATE = 0x16    # signed, 0.208 %/hour per LSB
 
 VCELL_LSB = 78.125e-6

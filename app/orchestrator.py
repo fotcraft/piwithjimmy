@@ -39,7 +39,6 @@ class Orchestrator:
 
         self.language_override = self.device_cfg.get("language_mode", "auto")
         self.prompt_language = self.device_cfg.get("prompt_language", "el")
-        self._last_lang: Optional[str] = None
         self._last_low_battery = 0.0
         self._last_battery_poll = 0.0
 
@@ -179,7 +178,6 @@ class Orchestrator:
     # ------------------------------------------------------------- helpers
     def _speak_result(self, result: VisionResult) -> None:
         lang = self._resolve_language(result.text)
-        self._last_lang = lang
         cleaned = normalize_text(result.text)
         if result.confidence < float(self.ocr_cfg.get("min_confidence", 0)):
             self.audio.play_prompt("not_sure", lang)

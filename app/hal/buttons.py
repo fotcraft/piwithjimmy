@@ -45,7 +45,6 @@ class Buttons:
         cfg = config or {}
         self._queue: "queue.Queue[ButtonEvent]" = queue.Queue()
         self._devices: List[Any] = []
-        self.hardware = False
         self.hold_seconds = float(cfg.get("hold_seconds", 1.5))
         pins: Dict[str, int] = cfg.get("pins", {}) or {}
         low_batt_pin = cfg.get("low_battery_pin")
@@ -69,7 +68,6 @@ class Buttons:
                 # PowerBoost LBO goes LOW when the cell drops below ~3.2 V.
                 lbo.when_deactivated = lambda: self._queue.put(ButtonEvent.LOW_BATTERY)
                 self._devices.append(lbo)
-            self.hardware = True
             logger.info("Buttons: GPIO ready (%s)", ", ".join(f"{k}={v}" for k, v in pins.items()))
         except Exception as exc:
             logger.error("Buttons: GPIO setup failed (%s), using simulated input", exc)
